@@ -1,0 +1,713 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Shivay Digital — AI Chatbot SaaS Platform</title>
+    <meta
+      name="description"
+      content="Multi-tenant AI Chatbot SaaS platform by Shivay Digital with bilingual Hindi & English Gemini AI and embeddable website chat widgets."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #ffffff;
+        --surface: #f8fafc;
+        --card: #ffffff;
+        --text: #0f172a;
+        --muted: #475569;
+        --border: #e2e8f0;
+        --primary: #0d47a1;
+        --primary-hover: #0b3c8a;
+        --accent: #ff6d00;
+        --accent-hover: #e65100;
+      }
+
+      html.dark {
+        --bg: #0a1124;
+        --surface: #0f172a;
+        --card: #111c36;
+        --text: #f1f5f9;
+        --muted: #94a3b8;
+        --border: #1e293b;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: 'DM Sans', 'Noto Sans Devanagari', system-ui, -apple-system, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.6;
+        transition: background 180ms ease, color 180ms ease;
+      }
+
+      h1, h2, h3, .brand {
+        font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', system-ui, sans-serif;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .container {
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      /* 3-Zone Top Bar */
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 40;
+        background: color-mix(in srgb, var(--bg) 92%, transparent);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--border);
+      }
+
+      .topbar {
+        height: 64px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 32px;
+      }
+
+      .brand {
+        font-size: 1.15rem;
+        font-weight: 800;
+        color: var(--primary);
+        white-space: nowrap;
+      }
+
+      html.dark .brand {
+        color: #ffffff;
+      }
+
+      nav {
+        display: none;
+        gap: 24px;
+        font-size: 0.9rem;
+        font-weight: 500;
+        color: var(--muted);
+      }
+
+      nav a:hover {
+        color: var(--text);
+      }
+
+      @media (min-width: 768px) {
+        nav {
+          display: flex;
+        }
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 10px 18px;
+        border-radius: 10px;
+        border: none;
+        font-size: 0.875rem;
+        font-weight: 600;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: background 150ms ease, transform 150ms ease;
+      }
+
+      .btn-primary {
+        background: var(--primary);
+        color: #ffffff;
+      }
+
+      .btn-primary:hover {
+        background: var(--primary-hover);
+      }
+
+      .btn-accent {
+        background: var(--accent);
+        color: #ffffff;
+      }
+
+      .btn-accent:hover {
+        background: var(--accent-hover);
+      }
+
+      .btn-outline {
+        background: transparent;
+        color: var(--text);
+        border: 1px solid var(--border);
+      }
+
+      .btn-outline:hover {
+        background: var(--surface);
+      }
+
+      /* Toolbar & Hero */
+      .toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 18px 0;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .toolbar-actions {
+        display: flex;
+        gap: 8px;
+      }
+
+      .hero {
+        padding: 48px 0 64px;
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 40px;
+        align-items: center;
+      }
+
+      @media (min-width: 960px) {
+        .hero {
+          grid-template-columns: 1.15fr 0.85fr;
+        }
+      }
+
+      .hero h1 {
+        margin: 0 0 16px;
+        font-size: clamp(2rem, 4vw, 3.2rem);
+        line-height: 1.12;
+        letter-spacing: -0.02em;
+      }
+
+      .hero p {
+        margin: 0 0 24px;
+        color: var(--muted);
+        font-size: 1.05rem;
+        max-width: 58ch;
+      }
+
+      .hero-ctas {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+
+      /* Cards & Sections */
+      section.band {
+        background: var(--surface);
+        border-top: 1px solid var(--border);
+        border-bottom: 1px solid var(--border);
+        padding: 64px 0;
+      }
+
+      section.plain {
+        padding: 64px 0;
+      }
+
+      .section-title {
+        margin: 0 0 8px;
+        font-size: 1.75rem;
+        font-weight: 800;
+      }
+
+      .section-sub {
+        margin: 0 0 32px;
+        color: var(--muted);
+        max-width: 64ch;
+      }
+
+      .grid-3 {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 20px;
+      }
+
+      .grid-2 {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+        gap: 20px;
+      }
+
+      .card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 24px;
+      }
+
+      .kicker {
+        font-size: 0.78rem;
+        font-weight: 700;
+        color: var(--accent);
+        margin: 0 0 8px;
+      }
+
+      .card h3 {
+        margin: 0 0 8px;
+        font-size: 1.1rem;
+      }
+
+      .card p {
+        margin: 0;
+        font-size: 0.92rem;
+        color: var(--muted);
+      }
+
+      .price {
+        font-size: 2rem;
+        font-weight: 800;
+        margin: 14px 0;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .plan-list {
+        list-style: none;
+        padding: 0;
+        margin: 0 0 20px;
+        font-size: 0.9rem;
+        color: var(--muted);
+      }
+
+      .plan-list li {
+        padding: 5px 0;
+      }
+
+      /* Embedded Chat Box */
+      .chat-box {
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        overflow: hidden;
+        background: var(--card);
+        display: flex;
+        flex-direction: column;
+        height: 430px;
+      }
+
+      .chat-head {
+        background: var(--primary);
+        color: #ffffff;
+        padding: 14px 18px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .chat-head strong {
+        display: block;
+        font-size: 0.95rem;
+      }
+
+      .chat-head span {
+        font-size: 0.75rem;
+        opacity: 0.85;
+      }
+
+      .chat-messages {
+        flex: 1;
+        overflow-y: auto;
+        padding: 16px;
+        background: var(--surface);
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .msg {
+        max-width: 85%;
+        padding: 10px 14px;
+        border-radius: 14px;
+        font-size: 0.9rem;
+        white-space: pre-wrap;
+      }
+
+      .msg.bot {
+        align-self: flex-start;
+        background: var(--card);
+        border: 1px solid var(--border);
+        color: var(--text);
+      }
+
+      .msg.user {
+        align-self: flex-end;
+        background: var(--primary);
+        color: #ffffff;
+      }
+
+      .chat-form {
+        display: flex;
+        gap: 8px;
+        padding: 12px;
+        border-top: 1px solid var(--border);
+        background: var(--card);
+      }
+
+      .chat-form input {
+        flex: 1;
+        min-width: 0;
+        padding: 10px 12px;
+        border-radius: 10px;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        color: var(--text);
+        font-size: 0.9rem;
+      }
+
+      footer {
+        border-top: 1px solid var(--border);
+        padding: 28px 0;
+        font-size: 0.82rem;
+        color: var(--muted);
+      }
+
+      .footer-row {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 12px;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="container topbar">
+        <a href="#top" class="brand" data-i18n="brand">Shivay Digital</a>
+        <nav>
+          <a href="#features" data-i18n="navFeatures">Capabilities</a>
+          <a href="#demo" data-i18n="navDemo">Live Demo</a>
+          <a href="#pricing" data-i18n="navPricing">Pricing</a>
+        </nav>
+        <a
+          class="btn btn-primary"
+          href="https://ais-pre-viteh5pspnnzscnbgem3ea-848487702287.asia-northeast1.run.app"
+          target="_blank"
+          rel="noopener"
+          data-i18n="openApp"
+        >
+          Open Dashboard
+        </a>
+      </div>
+    </header>
+
+    <main id="top" class="container">
+      <div class="toolbar">
+        <span style="font-size: 0.82rem; color: var(--muted)" data-i18n="kicker">
+          Multi-Tenant AI Chatbot Platform for Modern Businesses
+        </span>
+        <div class="toolbar-actions">
+          <button type="button" class="btn btn-outline" id="langBtn">हिंदी में देखें</button>
+          <button type="button" class="btn btn-outline" id="themeBtn">Dark Navy</button>
+        </div>
+      </div>
+
+      <div class="hero">
+        <div>
+          <h1 data-i18n="heroTitle">
+            Deploy grounded Hindi & English AI chatbots on your website in minutes.
+          </h1>
+          <p data-i18n="heroSub">
+            Train custom assistants strictly on your business details, hours, and FAQs. Embed one clean script on any website with saved conversation history.
+          </p>
+          <div class="hero-ctas">
+            <a
+              class="btn btn-accent"
+              href="https://ais-pre-viteh5pspnnzscnbgem3ea-848487702287.asia-northeast1.run.app"
+              target="_blank"
+              rel="noopener"
+              data-i18n="ctaPrimary"
+            >
+              Start Free Account
+            </a>
+            <a href="#demo" class="btn btn-outline" data-i18n="ctaSecondary">
+              Test Live Demo
+            </a>
+          </div>
+        </div>
+
+        <!-- Live Chat Preview Connected to Shivay Digital Backend -->
+        <div id="demo" class="chat-box">
+          <div class="chat-head">
+            <div>
+              <strong>Shivay Assistant</strong>
+              <span>Shivay Digital Solutions · Hindi & English</span>
+            </div>
+            <button
+              type="button"
+              id="resetChatBtn"
+              class="btn btn-outline"
+              style="color: #fff; border-color: rgba(255,255,255,0.3); padding: 6px 10px; font-size: 0.75rem"
+            >
+              Reset
+            </button>
+          </div>
+          <div class="chat-messages" id="chatMessages"></div>
+          <form class="chat-form" id="chatForm">
+            <input
+              type="text"
+              id="chatInput"
+              maxlength="1000"
+              placeholder="Ask in English or Hindi..."
+              required
+            />
+            <button type="submit" class="btn btn-accent" id="sendBtn">Send</button>
+          </form>
+        </div>
+      </div>
+    </main>
+
+    <section id="features" class="band">
+      <div class="container">
+        <h2 class="section-title" data-i18n="featTitle">Built for accuracy and fast setup</h2>
+        <p class="section-sub" data-i18n="featSub">
+          Each chatbot answers strictly from your configured business profile and FAQs without inventing prices or offers.
+        </p>
+        <div class="grid-2">
+          <div class="card">
+            <p class="kicker">01 · Grounded Gemini AI</p>
+            <h3 data-i18n="f1Title">Answers strictly from your FAQs</h3>
+            <p data-i18n="f1Body">
+              If an answer is unavailable in your business knowledge, the assistant politely asks customers to contact your business number.
+            </p>
+          </div>
+          <div class="card">
+            <p class="kicker">02 · Bilingual Support</p>
+            <h3 data-i18n="f2Title">Hindi, English & Bilingual Mode</h3>
+            <p data-i18n="f2Body">
+              Respond naturally in Devanagari Hindi or English depending on each customer's question.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing" class="plain">
+      <div class="container">
+        <h2 class="section-title" data-i18n="priceTitle">Simple, transparent plan limits</h2>
+        <p class="section-sub" data-i18n="priceSub">
+          Start free with 1 chatbot. Paid plan requests stay Pending until verified payment setup.
+        </p>
+        <div class="grid-3">
+          <div class="card">
+            <h3>Free</h3>
+            <div class="price">₹0<span style="font-size:0.85rem;font-weight:500">/mo</span></div>
+            <ul class="plan-list">
+              <li>• 1 AI Chatbot</li>
+              <li>• 100 monthly messages</li>
+              <li>• Website chat widget</li>
+            </ul>
+            <a
+              class="btn btn-outline"
+              style="width:100%"
+              href="https://ais-pre-viteh5pspnnzscnbgem3ea-848487702287.asia-northeast1.run.app"
+              target="_blank"
+              rel="noopener"
+            >Start Free</a>
+          </div>
+
+          <div class="card" style="border-color: var(--primary)">
+            <h3>Starter</h3>
+            <div class="price">₹499<span style="font-size:0.85rem;font-weight:500">/mo</span></div>
+            <ul class="plan-list">
+              <li>• Up to 3 AI Chatbots</li>
+              <li>• 2,000 monthly messages</li>
+              <li>• 40 FAQs per chatbot</li>
+            </ul>
+            <a
+              class="btn btn-primary"
+              style="width:100%"
+              href="https://ais-pre-viteh5pspnnzscnbgem3ea-848487702287.asia-northeast1.run.app"
+              target="_blank"
+              rel="noopener"
+            >Request Starter</a>
+          </div>
+
+          <div class="card">
+            <h3>Business</h3>
+            <div class="price">₹1,499<span style="font-size:0.85rem;font-weight:500">/mo</span></div>
+            <ul class="plan-list">
+              <li>• Up to 10 AI Chatbots</li>
+              <li>• 10,000 monthly messages</li>
+              <li>• Multi-site widget deployment</li>
+            </ul>
+            <a
+              class="btn btn-outline"
+              style="width:100%"
+              href="https://ais-pre-viteh5pspnnzscnbgem3ea-848487702287.asia-northeast1.run.app"
+              target="_blank"
+              rel="noopener"
+            >Request Business</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="container footer-row">
+        <span>© 2026 Shivay Digital. All rights reserved.</span>
+        <span>Static page ready for GitHub Pages & Netlify</span>
+      </div>
+    </footer>
+
+    <!-- Floating Widget Script (Replace data-bot-id with your Chatbot ID) -->
+    <script
+      src="https://ais-pre-viteh5pspnnzscnbgem3ea-848487702287.asia-northeast1.run.app/widget.js"
+      data-bot-id="shivay_demo_bot"
+      data-position="right"
+      async
+    ></script>
+
+    <script>
+      (function () {
+        var API_BASE = 'https://ais-pre-viteh5pspnnzscnbgem3ea-848487702287.asia-northeast1.run.app';
+        var BOT_ID = 'shivay_demo_bot';
+
+        // Language Dictionary
+        var dict = {
+          en: {
+            brand: 'Shivay Digital',
+            navFeatures: 'Capabilities',
+            navDemo: 'Live Demo',
+            navPricing: 'Pricing',
+            openApp: 'Open Dashboard',
+            kicker: 'Multi-Tenant AI Chatbot Platform for Modern Businesses',
+            heroTitle: 'Deploy grounded Hindi & English AI chatbots on your website in minutes.',
+            heroSub: 'Train custom assistants strictly on your business details, hours, and FAQs. Embed one clean script on any website with saved conversation history.',
+            ctaPrimary: 'Start Free Account',
+            ctaSecondary: 'Test Live Demo',
+            featTitle: 'Built for accuracy and fast setup',
+            featSub: 'Each chatbot answers strictly from your configured business profile and FAQs without inventing prices or offers.',
+            f1Title: 'Answers strictly from your FAQs',
+            f1Body: 'If an answer is unavailable in your business knowledge, the assistant politely asks customers to contact your business number.',
+            f2Title: 'Hindi, English & Bilingual Mode',
+            f2Body: 'Respond naturally in Devanagari Hindi or English depending on each customer question.',
+            priceTitle: 'Simple, transparent plan limits',
+            priceSub: 'Start free with 1 chatbot. Paid plan requests stay Pending until verified payment setup.',
+            langSwitch: 'हिंदी में देखें'
+          },
+          hi: {
+            brand: 'शिवाय डिजिटल',
+            navFeatures: 'विशेषताएं',
+            navDemo: 'लाइव डेमो',
+            navPricing: 'प्लान्स',
+            openApp: 'डैशबोर्ड खोलें',
+            kicker: 'आधुनिक व्यवसायों के लिए मल्टी-टेनेंट AI चैटबॉट प्लेटफ़ॉर्म',
+            heroTitle: 'मिनटों में अपनी वेबसाइट पर हिंदी और अंग्रेज़ी AI चैटबॉट जोड़ें।',
+            heroSub: 'अपने व्यवसाय की जानकारी, समय और FAQs पर आधारित कस्टम असिस्टेंट बनाएं। एक छोटे स्क्रिप्ट से किसी भी वेबसाइट पर चैट विजेट लगाएं।',
+            ctaPrimary: 'मुफ़्त अकाउंट बनाएं',
+            ctaSecondary: 'लाइव डेमो टेस्ट करें',
+            featTitle: 'सटीक बिजनेस उत्तर और तेज़ सेटअप',
+            featSub: 'प्रत्येक चैटबॉट केवल आपकी दी गई जानकारी और FAQs से जवाब देता है।',
+            f1Title: 'सिर्फ आपके FAQs से सटीक जवाब',
+            f1Body: 'जानकारी उपलब्ध न होने पर बॉट ग्राहक को सीधे आपके व्यवसाय नंबर पर संपर्क करने को कहता है।',
+            f2Title: 'हिंदी, अंग्रेज़ी और द्विभाषी मोड',
+            f2Body: 'ग्राहक की भाषा के अनुसार हिंदी या अंग्रेज़ी में विनम्र और स्पष्ट उत्तर।',
+            priceTitle: 'सरल और पारदर्शी प्लान सीमाएं',
+            priceSub: '1 चैटबॉट के साथ मुफ़्त शुरू करें। सत्यापित पेमेंट तक पेड प्लान अनुरोध Pending रहेंगे।',
+            langSwitch: 'English'
+          }
+        };
+
+        var lang = 'en';
+        var langBtn = document.getElementById('langBtn');
+        var themeBtn = document.getElementById('themeBtn');
+
+        function applyLang() {
+          var copy = dict[lang];
+          document.querySelectorAll('[data-i18n]').forEach(function (el) {
+            var key = el.getAttribute('data-i18n');
+            if (copy[key]) el.textContent = copy[key];
+          });
+          langBtn.textContent = copy.langSwitch;
+        }
+
+        langBtn.addEventListener('click', function () {
+          lang = lang === 'en' ? 'hi' : 'en';
+          applyLang();
+        });
+
+        themeBtn.addEventListener('click', function () {
+          var isDark = document.documentElement.classList.toggle('dark');
+          themeBtn.textContent = isDark ? 'Light' : 'Dark Navy';
+        });
+
+        // Live Chat Connected to Server-Side Gemini Endpoint
+        var chatMessages = document.getElementById('chatMessages');
+        var chatForm = document.getElementById('chatForm');
+        var chatInput = document.getElementById('chatInput');
+        var sendBtn = document.getElementById('sendBtn');
+        var resetChatBtn = document.getElementById('resetChatBtn');
+
+        var sessionKey = 'shivay_static_sess';
+        var sessionId = localStorage.getItem(sessionKey) || ('sess_' + Date.now().toString(36));
+        localStorage.setItem(sessionKey, sessionId);
+
+        var welcomeMsg = 'Namaste! Welcome to Shivay Digital Solutions. Ask me about our AI chatbots, plans, or office hours in Hindi or English.';
+
+        function appendMsg(role, text) {
+          var div = document.createElement('div');
+          div.className = 'msg ' + (role === 'user' ? 'user' : 'bot');
+          div.textContent = text;
+          chatMessages.appendChild(div);
+          chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        appendMsg('bot', welcomeMsg);
+
+        resetChatBtn.addEventListener('click', function () {
+          sessionId = 'sess_' + Date.now().toString(36);
+          localStorage.setItem(sessionKey, sessionId);
+          chatMessages.innerHTML = '';
+          appendMsg('bot', welcomeMsg);
+        });
+
+        chatForm.addEventListener('submit', async function (e) {
+          e.preventDefault();
+          var text = chatInput.value.trim();
+          if (!text) return;
+
+          chatInput.value = '';
+          appendMsg('user', text);
+          sendBtn.disabled = true;
+
+          try {
+            var res = await fetch(API_BASE + '/api/widget/chat', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                chatbotId: BOT_ID,
+                sessionId: sessionId,
+                message: text
+              })
+            });
+            var data = await res.json();
+            if (!res.ok) {
+              throw new Error(data.error || 'Unable to reach Shivay Digital API.');
+            }
+            appendMsg('bot', data.reply);
+          } catch (err) {
+            appendMsg(
+              'bot',
+              (err && err.message) ||
+                'Could not connect to Shivay Digital backend. Ensure your AI Studio app is shared/published.'
+            );
+          } finally {
+            sendBtn.disabled = false;
+          }
+        });
+      })();
+    </script>
+  </body>
+</html>
+Code ye hai
